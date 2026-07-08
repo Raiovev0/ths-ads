@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1100" viewBox="0 0 900 1100">
+  <rect width="900" height="1100" fill="#143029"/>
+  <rect x="12" y="12" width="876" height="1076" fill="none" stroke="#e9f2ec" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 8"/>
+  <line x1="12" y1="12" x2="888" y2="1088" stroke="#e9f2ec" stroke-opacity="0.1" stroke-width="2"/>
+  <line x1="888" y1="12" x2="12" y2="1088" stroke="#e9f2ec" stroke-opacity="0.1" stroke-width="2"/>
+  <text x="50%" y="48%" text-anchor="middle" fill="#e9f2ec" font-family="Arial, sans-serif" font-size="34" font-weight="bold" letter-spacing="3">EDICAO DE VIDEO</text>
+  <text x="50%" y="55%" text-anchor="middle" fill="#e9f2ec" fill-opacity="0.55" font-family="Arial, sans-serif" font-size="22" letter-spacing="2">900 x 1100 — substituir</text>
+</svg>

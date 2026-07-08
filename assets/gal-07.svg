@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640">
+  <rect width="1000" height="640" fill="#16342a"/>
+  <rect x="12" y="12" width="976" height="616" fill="none" stroke="#30d3a1" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 8"/>
+  <line x1="12" y1="12" x2="988" y2="628" stroke="#30d3a1" stroke-opacity="0.1" stroke-width="2"/>
+  <line x1="988" y1="12" x2="12" y2="628" stroke="#30d3a1" stroke-opacity="0.1" stroke-width="2"/>
+  <text x="50%" y="48%" text-anchor="middle" fill="#30d3a1" font-family="Arial, sans-serif" font-size="38" font-weight="bold" letter-spacing="3">BASTIDORES</text>
+  <text x="50%" y="55%" text-anchor="middle" fill="#30d3a1" fill-opacity="0.55" font-family="Arial, sans-serif" font-size="25" letter-spacing="2">1000 x 640 — substituir</text>
+</svg>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THS Ads — Tráfego, Páginas e Criativos que Convertem</title>
+  <meta name="description" content="THS Ads — anúncios pagos, páginas de conversão e criativos de vídeo trabalhando no mesmo fluxo. Campanhas que chamam atenção, seguram o usuário e convertem." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Space+Grotesk:wght@400;500;700&family=Alex+Brush&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- fundo global: grid 3D animado -->
+  <canvas class="gridbg" aria-hidden="true"></canvas>
+
+  <!-- ══════════ NAV ══════════ -->
+  <a class="nav__logo" href="#top">THS<br /><strong>ADS</strong></a>
+  <header class="nav">
+    <div class="nav__actions">
+      <a class="btn btn--neon" href="https://wa.me/5500000000000" target="_blank" rel="noopener">
+        <span class="btn__dot"></span> INICIAR PROJETO
+      </a>
+      <button class="nav__burger" aria-label="Menu" data-menu-toggle>
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- menu overlay -->
+  <div class="menu" data-menu>
+    <nav class="menu__links">
+      <a href="#repertorio" data-menu-link><em>01</em> Repertório</a>
+      <a href="#manifesto" data-menu-link><em>02</em> Manifesto</a>
+      <a href="#fluxo" data-menu-link><em>03</em> O Fluxo</a>
+      <a href="#servicos" data-menu-link><em>04</em> Serviços</a>
+      <a href="#arquivo" data-menu-link><em>05</em> Arquivo</a>
+      <a href="#contato" data-menu-link><em>06</em> Contato</a>
+    </nav>
+    <p class="menu__foot">@thiagokt.ai — Anúncios pagos desde 2021</p>
+  </div>
+
+  <main id="top">
+
+    <!-- ══════════ DOBRA 1 + 2 : HERO PINNED + TRANSIÇÃO ══════════ -->
+    <section class="heroPin" id="hero">
+      <div class="heroPin__stage">
+
+        <!-- camada de trás: dobra escura com texto gigante -->
+        <div class="darkstage">
+          <div class="darkstage__head">
+            <svg class="mark" viewBox="0 0 60 60" aria-hidden="true"><path d="M14 12h32L30 48H14l13-26H14z" fill="currentColor"/></svg>
+            <p>UMA MENSAGEM DA THS</p>
+          </div>
+
+          <div class="giantrows">
+            <div class="giantrow giantrow--serif" data-row-l>
+              <span>criativo que vende&nbsp;·&nbsp;criativo que vende&nbsp;·&nbsp;criativo que vende&nbsp;·&nbsp;criativo que vende&nbsp;·&nbsp;</span>
+            </div>
+            <div class="giantrow giantrow--sans" data-row-r>
+              <span>PERFORMANCE&nbsp;&amp;&nbsp;CONVERSÃO&nbsp;— PERFORMANCE&nbsp;&amp;&nbsp;CONVERSÃO&nbsp;—&nbsp;</span>
+            </div>
+          </div>
+
+          <p class="darkstage__foot">ANÚNCIOS PAGOS DESDE 2021</p>
+        </div>
+
+        <!-- camada da frente: hero clara que encolhe -->
+        <div class="heroCard bg-topo-light" data-hero-card>
+          <div class="heroCard__inner">
+            <video class="heroVideo" data-hero-video data-src="public/videohero60.mp4" muted playsinline preload="auto"></video>
+
+            <!-- widget estilo "next race" -->
+            <aside class="slot">
+              <p class="slot__label">STATUS</p>
+              <div class="slot__card">
+                <svg viewBox="0 0 48 30" aria-hidden="true"><path d="M4 24C10 10 20 6 27 10s9 10 17-2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+                <p class="slot__big">VAGAS&nbsp;ABERTAS</p>
+                <hr />
+                <p class="slot__small">META ADS<br />DESDE 2021</p>
+              </div>
+            </aside>
+
+            <div class="heroCard__hint">
+              <span>SCROLL</span>
+              <svg viewBox="0 0 12 18" aria-hidden="true"><path d="M6 1v14M2 11l4 5 4-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </div>
+          </div>
+          <div class="heroCard__shade" data-hero-shade></div>
+        </div>
+
+        <!-- assinatura por cima de tudo -->
+        <svg class="signature" data-signature viewBox="0 0 520 360" fill="none" aria-hidden="true">
+          <path data-sig-path d="M60 240 C130 90 195 52 224 96 C252 138 170 252 108 296 C76 318 84 332 128 318 C210 292 318 190 424 158 C466 146 476 168 436 198 C376 242 330 272 350 288 C372 306 434 272 476 246 M300 120 C330 160 356 214 372 262" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+      </div>
+    </section>
+
+    <!-- ══════════ DOBRA 3 : CARROSSEL HORIZONTAL ══════════ -->
+    <section class="gallery" id="repertorio" data-gallery>
+      <div class="gallery__stage" data-gallery-stage>
+        <header class="gallery__head">
+          <p class="eyebrow eyebrow--light">REPERTÓRIO — ARQUIVO VISUAL</p>
+          <p class="gallery__count"><span data-gallery-count>01</span> / 08</p>
+        </header>
+
+        <div class="track" data-track>
+          <figure class="piece piece--tall" data-speed="0.9">
+            <img src="assets/gal-01.svg" alt="Print de anúncio" />
+            <figcaption>PRINT DE ANÚNCIO — META ADS</figcaption>
+          </figure>
+          <figure class="piece piece--wide piece--low mono" data-speed="1.15">
+            <img src="assets/gal-02.svg" alt="Criativo de campanha" />
+            <figcaption>CRIATIVO DE CAMPANHA</figcaption>
+          </figure>
+          <figure class="piece piece--small piece--high tint" data-speed="1.3">
+            <img src="assets/gal-03.svg" alt="Landing page" />
+            <figcaption>LANDING PAGE — CONVERSÃO</figcaption>
+          </figure>
+          <figure class="piece piece--square" data-speed="0.85">
+            <img src="assets/gal-04.svg" alt="Métricas" />
+            <figcaption>RESULTADO / MÉTRICAS</figcaption>
+          </figure>
+          <figure class="piece piece--tall piece--low mono" data-speed="1.1">
+            <img src="assets/gal-05.svg" alt="Edição de vídeo" />
+            <figcaption>EDIÇÃO DE VÍDEO — ADS</figcaption>
+          </figure>
+          <figure class="piece piece--small" data-speed="1.35">
+            <img src="assets/gal-06.svg" alt="Publicação" />
+            <figcaption>PUBLICAÇÃO / SOCIAL</figcaption>
+          </figure>
+          <figure class="piece piece--wide piece--high tint" data-speed="0.95">
+            <img src="assets/gal-07.svg" alt="Bastidores" />
+            <figcaption>BASTIDORES DE PRODUÇÃO</figcaption>
+          </figure>
+          <figure class="piece piece--tall" data-speed="1.2">
+            <img src="assets/gal-08.svg" alt="Dashboard de campanha" />
+            <figcaption>DASHBOARD DE CAMPANHA</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ DOBRA 4 : MANIFESTO ══════════ -->
+    <section class="manifesto" id="manifesto">
+      <p class="eyebrow">MANIFESTO</p>
+      <h2 class="manifesto__title">
+        <span class="line"><span class="line__inner">Não é sobre <em>postar</em> mais.</span></span>
+        <span class="line"><span class="line__inner">É sobre
+          <span class="hl"><span class="hl__text">anunciar</span>
+            <svg class="hl__svg" viewBox="0 0 320 90" preserveAspectRatio="none" aria-hidden="true"><path d="M10 58 C64 36 128 28 186 33 C244 38 292 52 312 44 M22 68 C92 52 204 42 302 56" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/></svg>
+          </span> melhor.</span></span>
+      </h2>
+      <p class="manifesto__sub line"><span class="line__inner">Criativo, página e anúncio trabalhando para o mesmo objetivo: <strong>conversão</strong>. A THS Ads não vende tráfego — constrói a estrutura completa de aquisição.</span></p>
+
+      <ul class="manifesto__stats">
+        <li><strong>+R$81K</strong><span>faturados em 4 meses com produtos digitais</span></li>
+        <li><strong>3 frentes</strong><span>criativo, página e mídia num único fluxo</span></li>
+        <li><strong>100%</strong><span>foco em performance — nada de métrica de vaidade</span></li>
+      </ul>
+
+      <svg class="manifesto__doodle" viewBox="0 0 120 60" aria-hidden="true"><path d="M8 40 C30 10 60 8 78 22 C96 36 92 50 74 48 M74 48l14-8M74 48l4 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    </section>
+
+    <!-- ══════════ DOBRA 5 : ENCONTRO CRIATIVO × PERFORMANCE ══════════ -->
+    <section class="meet" id="fluxo" data-meet>
+      <div class="meet__stage">
+        <figure class="meet__side meet__side--left" data-meet-left>
+          <img src="assets/side-left.svg" alt="Criativo e conteúdo" />
+          <figcaption>CRIATIVO</figcaption>
+        </figure>
+        <figure class="meet__side meet__side--right" data-meet-right>
+          <img src="assets/side-right.svg" alt="Performance e dados" />
+          <figcaption>PERFORMANCE</figcaption>
+        </figure>
+
+        <div class="meet__center">
+          <h2 class="meet__title">
+            <span class="line"><span class="line__inner"><em>criativo</em> e</span></span>
+            <span class="line"><span class="line__inner">PERFORMANCE</span></span>
+            <span class="line"><span class="line__inner">no mesmo
+              <span class="hl"><span class="hl__text">fluxo</span>
+                <svg class="hl__svg" viewBox="0 0 320 90" preserveAspectRatio="none" aria-hidden="true"><path d="M10 58 C64 36 128 28 186 33 C244 38 292 52 312 44 M22 68 C92 52 204 42 302 56" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/></svg>
+              </span></span></span>
+          </h2>
+
+          <div class="meet__cards" data-meet-cards>
+            <a class="card" href="#servicos">
+              <p class="card__tag">01</p>
+              <h3 class="card__title">TRÁFEGO<br />PAGO</h3>
+              <p class="card__desc">Campanhas criadas para atrair o público certo e transformar atenção em oportunidade.</p>
+              <span class="card__arrow">→</span>
+            </a>
+            <a class="card" href="#servicos">
+              <p class="card__tag">02</p>
+              <h3 class="card__title">PÁGINAS +<br />CRIATIVOS</h3>
+              <p class="card__desc">Landing pages, vídeos e peças pensadas para aumentar conversão em cada etapa.</p>
+              <span class="card__arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ DOBRA 6 : SERVIÇOS ══════════ -->
+    <section class="services" id="servicos">
+      <p class="eyebrow">SERVIÇOS</p>
+      <ul class="services__list">
+        <li class="srv" data-srv data-img="assets/gal-01.svg">
+          <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">
+            <span class="srv__num">01</span>
+            <h3 class="srv__name">ANÚNCIOS PAGOS</h3>
+            <p class="srv__desc">Estratégia, estrutura e gestão de campanhas no Meta Ads. Público certo, verba no lugar certo, otimização constante.</p>
+            <span class="srv__cta">→</span>
+          </a>
+        </li>
+        <li class="srv" data-srv data-img="assets/gal-03.svg">
+          <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">
+            <span class="srv__num">02</span>
+            <h3 class="srv__name">PÁGINAS DE CONVERSÃO</h3>
+            <p class="srv__desc">Landing pages rápidas, bonitas e construídas para vender — cada seção com intenção clara.</p>
+            <span class="srv__cta">→</span>
+          </a>
+        </li>
+        <li class="srv" data-srv data-img="assets/gal-05.svg">
+          <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">
+            <span class="srv__num">03</span>
+            <h3 class="srv__name">CRIATIVOS &amp; VÍDEOS</h3>
+            <p class="srv__desc">Edição de vídeos e publicações desenhadas para o anúncio: gancho, retenção e chamada para ação.</p>
+            <span class="srv__cta">→</span>
+          </a>
+        </li>
+      </ul>
+      <img class="services__preview" data-srv-preview src="assets/gal-01.svg" alt="" aria-hidden="true" />
+    </section>
+
+    <!-- ══════════ DOBRA 7 : ARQUIVO DE CAMPANHAS (grid) ══════════ -->
+    <section class="archive" id="arquivo">
+      <p class="eyebrow eyebrow--light">ARQUIVO DE CAMPANHAS</p>
+      <div class="archive__grid">
+        <article class="acard" data-acard>
+          <img src="assets/case-01.svg" alt="Case 01" />
+          <p class="acard__tab">Criativo <span>2026</span></p>
+        </article>
+        <article class="acard" data-acard>
+          <img src="assets/case-02.svg" alt="Case 02" />
+          <p class="acard__tab">Campanha <span>2025</span></p>
+        </article>
+        <article class="acard" data-acard>
+          <img src="assets/case-03.svg" alt="Case 03" />
+          <p class="acard__tab">Página <span>2025</span></p>
+        </article>
+        <article class="acard" data-acard>
+          <img src="assets/case-04.svg" alt="Case 04" />
+          <p class="acard__tab">Vídeo <span>2024</span></p>
+        </article>
+      </div>
+
+      <div class="archive__more" data-reveal>
+        <svg class="archive__spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v10M20 26v10M4 20h10M26 20h10M9 9l7 7M24 24l7 7M31 9l-7 7M16 24l-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <p class="archive__text">Veja mais criativos e campanhas<br />do arquivo completo da THS</p>
+        <a class="btn btn--neon" href="https://wa.me/5500000000000" target="_blank" rel="noopener">VER ARQUIVO COMPLETO <span class="btn__ext">↗</span></a>
+      </div>
+    </section>
+
+    <!-- ══════════ DOBRA 8 : DESTAQUE / RESULTADOS ══════════ -->
+    <section class="feature" id="resultados">
+      <div class="feature__copy">
+        <h2 class="feature__title">
+          <span class="line"><span class="line__inner">RESULTADOS</span></span>
+          <span class="line"><span class="line__inner">DE VERDADE,</span></span>
+          <span class="line"><span class="line__inner"><em>não promessa.</em></span></span>
+        </h2>
+        <p class="feature__sub">+R$81 mil faturados em 4 meses com estrutura própria de anúncio, página e criativo. O mesmo sistema que aplico nos projetos que assumo.</p>
+        <a class="btn btn--neon" href="https://wa.me/5500000000000" target="_blank" rel="noopener">FALAR COM A THS <span class="btn__ext">↗</span></a>
+      </div>
+      <div class="feature__media">
+        <img class="feature__main" data-fpar="0.9" src="assets/feat-main.svg" alt="Resultados THS" />
+        <img class="feature__side" data-fpar="1.15" src="assets/feat-side.svg" alt="" aria-hidden="true" />
+        <img class="feature__small" data-fpar="1.3" src="assets/feat-small.svg" alt="" aria-hidden="true" />
+        <p class="feature__sticker" data-fpar="1.2">+R$81K</p>
+      </div>
+    </section>
+
+    <!-- ══════════ DOBRA 9 : PARCEIROS & CAMPANHAS ══════════ -->
+    <section class="collabs" id="parceiros">
+      <div class="collabs__head">
+        <h2 class="collabs__title">PARCEIROS<br /><em>&amp;projetos</em></h2>
+        <p class="collabs__sub">A THS colabora com marcas e negócios que levam performance a sério — do criativo à conversão, em diferentes segmentos.</p>
+      </div>
+      <p class="collabs__script" data-script>Collabs</p>
+      <div class="marquee" data-marquee>
+        <div class="marquee__inner">
+          <span>STUDIO K</span><span>NORTHLAB</span><span>VETTA</span><span>PRISMA</span><span>ATLAS&amp;CO</span><span>KOR HOUSE</span>
+          <span>STUDIO K</span><span>NORTHLAB</span><span>VETTA</span><span>PRISMA</span><span>ATLAS&amp;CO</span><span>KOR HOUSE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ DOBRA 10 : SOCIAIS ══════════ -->
+    <section class="socials" id="sociais">
+      <svg class="socials__icon" viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="25" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 9l10 5-10 5z" fill="currentColor"/></svg>
+      <h2 class="socials__title">O QUE ESTÁ ROLANDO<br /><em>nos sociais</em></h2>
+
+      <div class="fan" data-fan>
+        <img class="fan__card" src="assets/soc-01.svg" alt="Publicação 1" />
+        <img class="fan__card" src="assets/soc-02.svg" alt="Publicação 2" />
+        <img class="fan__card" src="assets/soc-03.svg" alt="Publicação 3" />
+        <img class="fan__card" src="assets/soc-04.svg" alt="Publicação 4" />
+        <img class="fan__card" src="assets/soc-05.svg" alt="Publicação 5" />
+      </div>
+
+      <p class="socials__follow">Acompanha a THS nas redes</p>
+      <nav class="socials__links">
+        <a href="https://instagram.com/thiagokt.ai" target="_blank" rel="noopener">INSTAGRAM</a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener">TIKTOK</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener">YOUTUBE</a>
+        <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WHATSAPP</a>
+      </nav>
+    </section>
+
+    <!-- ══════════ DOBRA 7 : CTA FINAL ══════════ -->
+    <section class="cta" id="contato">
+      <p class="eyebrow eyebrow--light">PRÓXIMO PASSO</p>
+      <h2 class="cta__title">
+        <span class="line"><span class="line__inner">pronto para</span></span>
+        <span class="line"><span class="line__inner"><span class="hl hl--dark"><span class="hl__text">ESCALAR?</span>
+          <svg class="hl__svg" viewBox="0 0 320 90" preserveAspectRatio="none" aria-hidden="true"><path d="M10 58 C64 36 128 28 186 33 C244 38 292 52 312 44 M22 68 C92 52 204 42 302 56" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/></svg>
+        </span></span></span>
+      </h2>
+      <p class="cta__sub">Anúncio, página e criativo conectados. Me chama e eu te mostro o plano para o seu negócio.</p>
+      <a class="btn btn--neon btn--big" data-magnetic href="https://wa.me/5500000000000" target="_blank" rel="noopener">
+        <span class="btn__dot"></span> CHAMAR NO WHATSAPP
+      </a>
+
+      <svg class="cta__sig" viewBox="0 0 520 360" fill="none" aria-hidden="true">
+        <path d="M60 240 C130 90 195 52 224 96 C252 138 170 252 108 296 C76 318 84 332 128 318 C210 292 318 190 424 158 C466 146 476 168 436 198 C376 242 330 272 350 288 C372 306 434 272 476 246 M300 120 C330 160 356 214 372 262" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </section>
+
+    <footer class="footer">
+      <div class="fcard bg-topo-dark" data-fcard>
+        <svg class="fcard__sig" data-fsig viewBox="0 0 520 360" fill="none" aria-hidden="true">
+          <path data-fsig-path d="M60 240 C130 90 195 52 224 96 C252 138 170 252 108 296 C76 318 84 332 128 318 C210 292 318 190 424 158 C466 146 476 168 436 198 C376 242 330 272 350 288 C372 306 434 272 476 246 M300 120 C330 160 356 214 372 262" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <h2 class="fcard__title">
+          <span class="line"><span class="line__inner">SEMPRE</span></span>
+          <span class="line"><span class="line__inner"><em>elevando</em> O</span></span>
+          <span class="line"><span class="line__inner">PADRÃO</span></span>
+        </h2>
+
+        <img class="fcard__hero" src="assets/footer-hero.svg" alt="THS" />
+
+        <div class="fcard__col fcard__col--left">
+          <p class="fcard__label">PÁGINAS</p>
+          <a href="#top">HOME</a>
+          <a href="#repertorio">REPERTÓRIO</a>
+          <a href="#manifesto">MANIFESTO</a>
+          <a href="#servicos">SERVIÇOS</a>
+          <a class="fcard__hot" href="#arquivo">ARQUIVO</a>
+        </div>
+        <div class="fcard__col fcard__col--right">
+          <p class="fcard__label">SEGUIR</p>
+          <a href="https://instagram.com/thiagokt.ai" target="_blank" rel="noopener">INSTAGRAM</a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener">TIKTOK</a>
+          <a href="https://youtube.com" target="_blank" rel="noopener">YOUTUBE</a>
+          <a href="https://behance.net" target="_blank" rel="noopener">BEHANCE</a>
+        </div>
+
+        <div class="marquee marquee--footer">
+          <div class="marquee__inner">
+            <span>STUDIO K</span><span>NORTHLAB</span><span>VETTA</span><span>PRISMA</span><span>ATLAS&amp;CO</span><span>KOR HOUSE</span>
+            <span>STUDIO K</span><span>NORTHLAB</span><span>VETTA</span><span>PRISMA</span><span>ATLAS&amp;CO</span><span>KOR HOUSE</span>
+          </div>
+        </div>
+
+        <a class="btn btn--neon fcard__cta" href="https://wa.me/5500000000000" target="_blank" rel="noopener">PROPOSTAS COMERCIAIS <span class="btn__ext">↗</span></a>
+      </div>
+
+      <div class="footer__legal">
+        <a href="#">PRIVACIDADE</a>
+        <a href="#">TERMOS</a>
+        <p>© 2026 <strong>THS Ads</strong>. Todos os direitos reservados</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="bottomblur" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

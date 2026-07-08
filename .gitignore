@@ -1,0 +1,21 @@
+# Dependências
+node_modules/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+*.swp
+*.swo
+
+# Logs / temporários
+*.log
+npm-debug.log*
+.cache/
+tmp/
+
+# Claude local
+.claude/settings.local.json
