@@ -137,16 +137,10 @@ const GridBG = (function () {
     const N = 209, base = 'public/videoframe/ezgif-frame-';
     const url = (i) => base + String(i + 1).padStart(3, '0') + '.jpg';
     const imgs = new Array(N);
-    let curIdx = -1;
+    const pin = document.querySelector('.heroPin');
+    const mqMobile = window.matchMedia('(max-width: 760px)');
+    let curIdx = -1, curFit = -1;
 
-    function fit() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const w = seq.offsetWidth, h = seq.offsetHeight;
-      if (!w || !h) return;
-      seq.width = Math.round(w * dpr);
-      seq.height = Math.round(h * dpr);
-      draw(curIdx < 0 ? 0 : curIdx, true);
-    }
     function nearest(i) {
       if (imgs[i] && imgs[i].__ok) return imgs[i];
       for (let d = 1; d < N; d++) {
@@ -155,36 +149,52 @@ const GridBG = (function () {
       }
       return null;
     }
-    function draw(i, force) {
+    // fitT: 0 = cover (preenche, corta) → 1 = contain (quadro inteiro, sem corte)
+    function draw(i, fitT, force) {
       i = Math.max(0, Math.min(N - 1, i | 0));
-      if (i === curIdx && !force) return;
+      if (i === curIdx && fitT === curFit && !force) return;
       const img = nearest(i);
       if (!img) return;
-      curIdx = i;
+      curIdx = i; curFit = fitT;
       const cw = seq.width, ch = seq.height;
-      const ir = img.naturalWidth / img.naturalHeight, cr = cw / ch;
-      let dw, dh;
-      if (cr > ir) { dw = cw; dh = cw / ir; } else { dh = ch; dw = ch * ir; }
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      const sCover = Math.max(cw / iw, ch / ih);
+      const sContain = Math.min(cw / iw, ch / ih);
+      const s = sCover + (sContain - sCover) * fitT;
+      const dw = iw * s, dh = ih * s;
+      ctx.clearRect(0, 0, cw, ch);
       ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+    }
+    // estado a partir do scroll: índice do frame + quanto de "pullback" (só mobile)
+    function state() {
+      const dist = pin.offsetHeight - window.innerHeight;
+      const p = dist > 0 ? Math.max(0, Math.min(1, (window.scrollY - pin.offsetTop) / dist)) : 0;
+      const vp = Math.min(1, p / 0.5); // progresso da fase do vídeo (1os 50% do pin)
+      return { idx: vp * (N - 1), fitT: mqMobile.matches ? vp : 0 };
+    }
+    function fit() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const w = seq.offsetWidth, h = seq.offsetHeight;
+      if (!w || !h) return;
+      seq.width = Math.round(w * dpr);
+      seq.height = Math.round(h * dpr);
+      const s = state(); draw(s.idx, s.fitT, true);
     }
 
     // pré-carrega o 1º frame e mostra na hora; o resto entra em background
     for (let i = 0; i < N; i++) {
       const im = new Image();
       imgs[i] = im;
-      im.onload = () => { im.__ok = true; if (i === 0) fit(); else if (i === curIdx) draw(i, true); };
+      im.onload = () => {
+        im.__ok = true;
+        if (i === 0) fit();
+        else if (i === curIdx) { const s = state(); draw(s.idx, s.fitT, true); }
+      };
       im.src = url(i);
     }
     window.addEventListener('resize', fit);
 
-    // scroll → índice do frame (a sequência cobre os primeiros 50% do pin)
-    const pin = document.querySelector('.heroPin');
-    gsap.ticker.add(() => {
-      const dist = pin.offsetHeight - window.innerHeight;
-      if (dist <= 0) return;
-      const p = Math.max(0, Math.min(1, (window.scrollY - pin.offsetTop) / dist));
-      draw(Math.min(1, p / 0.5) * (N - 1));
-    });
+    gsap.ticker.add(() => { const s = state(); draw(s.idx, s.fitT); });
   }
 
   const tl = gsap.timeline({

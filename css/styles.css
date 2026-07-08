@@ -148,6 +148,7 @@ ul { list-style: none; }
 }
 .menu__links a em { font-family: var(--serif); font-weight: 400; font-size: .4em; vertical-align: super; color: var(--neon); margin-right: .5em; }
 .menu__links a:hover { color: var(--neon); transform: translateX(12px); }
+.menu__cta { align-self: flex-start; margin-top: 44px; font-size: 14px; padding: 17px 28px; }
 .menu__foot { position: absolute; bottom: 32px; font-family: var(--grotesk); font-size: 11px; letter-spacing: .25em; opacity: .5; }
 
 /* ═══════════ DOBRA 1+2 — HERO PINNED ═══════════ */
@@ -515,6 +516,8 @@ ul { list-style: none; }
   .fcard__col--left { margin-top: 60px; }
 }
 @media (max-width: 760px) {
+  /* mobile: só logo + menu na nav; CTA fica dentro do menu */
+  .nav .btn--neon { display: none; }
   .archive__grid { grid-template-columns: 1fr; }
   .feature__side { display: none; }
   .slot { display: none; }
