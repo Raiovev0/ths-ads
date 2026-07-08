@@ -56,6 +56,44 @@ ul { list-style: none; }
 @keyframes grid2d { to { background-position: 68px 68px; } }
 .bg-topo-light > *, .bg-topo-dark > * { position: relative; z-index: 1; }
 
+/* ═══ BG PATTERNS — porta do componente shadcn <BGPattern/> para CSS puro ═══
+   Uso: <div class="bgp bgp--<variante> bgp--<mask>"></div> dentro de uma
+   seção com position:relative. Ajuste --bgp-fill e --bgp-size por dobra.   */
+.bgp {
+  position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  --bgp-fill: rgba(13, 31, 25, .08);
+  --bgp-size: 26px;
+  background-size: var(--bgp-size) var(--bgp-size);
+}
+.bgp--grid {
+  background-image:
+    linear-gradient(to right, var(--bgp-fill) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bgp-fill) 1px, transparent 1px);
+}
+.bgp--dots { background-image: radial-gradient(var(--bgp-fill) 1px, transparent 1px); }
+.bgp--vlines { background-image: linear-gradient(to right, var(--bgp-fill) 1px, transparent 1px); }
+.bgp--hlines { background-image: linear-gradient(to bottom, var(--bgp-fill) 1px, transparent 1px); }
+.bgp--diagonal {
+  background-image: repeating-linear-gradient(45deg, var(--bgp-fill), var(--bgp-fill) 1px, transparent 1px, transparent var(--bgp-size));
+}
+.bgp--checker {
+  background-image:
+    linear-gradient(45deg, var(--bgp-fill) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--bgp-fill) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--bgp-fill) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--bgp-fill) 75%);
+}
+/* máscaras (fade) — só o alpha importa, então usamos preto→transparente */
+.bgp--fade-edges  { -webkit-mask-image: radial-gradient(ellipse at center, #000, transparent); mask-image: radial-gradient(ellipse at center, #000, transparent); }
+.bgp--fade-center { -webkit-mask-image: radial-gradient(ellipse at center, transparent, #000); mask-image: radial-gradient(ellipse at center, transparent, #000); }
+.bgp--fade-top    { -webkit-mask-image: linear-gradient(to bottom, transparent, #000); mask-image: linear-gradient(to bottom, transparent, #000); }
+.bgp--fade-bottom { -webkit-mask-image: linear-gradient(to bottom, #000, transparent); mask-image: linear-gradient(to bottom, #000, transparent); }
+.bgp--fade-left   { -webkit-mask-image: linear-gradient(to right, transparent, #000); mask-image: linear-gradient(to right, transparent, #000); }
+.bgp--fade-right  { -webkit-mask-image: linear-gradient(to right, #000, transparent); mask-image: linear-gradient(to right, #000, transparent); }
+.bgp--fade-x      { -webkit-mask-image: linear-gradient(to right, transparent, #000, transparent); mask-image: linear-gradient(to right, transparent, #000, transparent); }
+.bgp--fade-y      { -webkit-mask-image: linear-gradient(to bottom, transparent, #000, transparent); mask-image: linear-gradient(to bottom, transparent, #000, transparent); }
+
 /* ── blur fixo na base da tela ── */
 .bottomblur {
   position: fixed; left: 0; right: 0; bottom: 0; height: 130px;
@@ -287,8 +325,9 @@ ul { list-style: none; }
 .meet { height: 280vh; position: relative; }
 .meet__stage {
   position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden;
-  background: transparent; display: grid; place-items: center;
+  background: var(--off); display: grid; place-items: center;
 }
+.meet__stage .bgp { --bgp-fill: rgba(13, 31, 25, .06); --bgp-size: 34px; }
 .meet__side {
   position: absolute; top: 50%; width: clamp(200px, 26vw, 400px); aspect-ratio: 4/5;
   will-change: transform; z-index: 1;
