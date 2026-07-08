@@ -19,3 +19,6 @@ tmp/
 
 # Claude local
 .claude/settings.local.json
+
+# Vídeos antigos (substituídos pela sequência de frames em public/videoframe)
+public/*.mp4

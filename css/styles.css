@@ -193,9 +193,9 @@ ul { list-style: none; }
 .heroCard__inner { position: absolute; inset: 0; }
 .heroCard__shade { position: absolute; inset: 0; background: #04120d; opacity: 0; pointer-events: none; }
 
-.heroVideo {
+.heroSeq {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: center;
+  display: block;
 }
 
 .heroCard__hint {

@@ -128,44 +128,62 @@ const GridBG = (function () {
   const sigLen = sigPath.getTotalLength();
   gsap.set(sigPath, { strokeDasharray: sigLen, strokeDashoffset: sigLen });
 
-  // scrub do vídeo: mapeamento DIRETO 1:1 com o scroll (sem amortecimento).
-  // Desceu → avança; subiu → retrocede, na mesma hora. O vídeo é pré-carregado
-  // como blob para seek instantâneo (servidores sem Range quebram o seek de MP4).
-  const video = document.querySelector('[data-hero-video]');
-  if (video) {
-    const srcUrl = video.dataset.src;
-    fetch(srcUrl)
-      .then((r) => (r.ok ? r.blob() : Promise.reject(r.status)))
-      .then((b) => { video.src = URL.createObjectURL(b); video.load(); })
-      .catch(() => { video.src = srcUrl; });
-    video.pause();
+  // scrub por SEQUÊNCIA DE IMAGENS (estilo Apple): cada posição de scroll = um
+  // frame exato desenhado num canvas. Sem decodificação nem seek → fluidez
+  // perfeita nos dois sentidos. Mapeamento DIRETO 1:1 com o scroll.
+  const seq = document.querySelector('[data-hero-seq]');
+  if (seq) {
+    const ctx = seq.getContext('2d');
+    const N = 209, base = 'public/videoframe/ezgif-frame-';
+    const url = (i) => base + String(i + 1).padStart(3, '0') + '.jpg';
+    const imgs = new Array(N);
+    let curIdx = -1;
 
-    // DESCENDO: deixa o vídeo TOCAR e persegue o alvo variando a velocidade —
-    // decodificação sequencial é suave (sem custo de keyframe).
-    // SUBINDO: faz seek para trás (playback reverso não existe no browser).
+    function fit() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const w = seq.offsetWidth, h = seq.offsetHeight;
+      if (!w || !h) return;
+      seq.width = Math.round(w * dpr);
+      seq.height = Math.round(h * dpr);
+      draw(curIdx < 0 ? 0 : curIdx, true);
+    }
+    function nearest(i) {
+      if (imgs[i] && imgs[i].__ok) return imgs[i];
+      for (let d = 1; d < N; d++) {
+        if (imgs[i - d] && imgs[i - d].__ok) return imgs[i - d];
+        if (imgs[i + d] && imgs[i + d].__ok) return imgs[i + d];
+      }
+      return null;
+    }
+    function draw(i, force) {
+      i = Math.max(0, Math.min(N - 1, i | 0));
+      if (i === curIdx && !force) return;
+      const img = nearest(i);
+      if (!img) return;
+      curIdx = i;
+      const cw = seq.width, ch = seq.height;
+      const ir = img.naturalWidth / img.naturalHeight, cr = cw / ch;
+      let dw, dh;
+      if (cr > ir) { dw = cw; dh = cw / ir; } else { dh = ch; dw = ch * ir; }
+      ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+    }
+
+    // pré-carrega o 1º frame e mostra na hora; o resto entra em background
+    for (let i = 0; i < N; i++) {
+      const im = new Image();
+      imgs[i] = im;
+      im.onload = () => { im.__ok = true; if (i === 0) fit(); else if (i === curIdx) draw(i, true); };
+      im.src = url(i);
+    }
+    window.addEventListener('resize', fit);
+
+    // scroll → índice do frame (a sequência cobre os primeiros 50% do pin)
     const pin = document.querySelector('.heroPin');
-    const play = () => { const p = video.play(); if (p) p.catch(() => {}); };
     gsap.ticker.add(() => {
-      if (!video.duration) return;
       const dist = pin.offsetHeight - window.innerHeight;
       if (dist <= 0) return;
       const p = Math.max(0, Math.min(1, (window.scrollY - pin.offsetTop) / dist));
-      const target = Math.min(1, p / 0.5) * video.duration; // vídeo cobre os 1os 50% do pin
-      const cur = video.currentTime;
-      const diff = target - cur;
-
-      if (diff > 0.04) {
-        // precisa avançar → toca perseguindo (quanto mais longe, mais rápido)
-        video.playbackRate = Math.min(16, Math.max(1, diff * 8));
-        if (video.paused) play();
-      } else if (diff < -0.04) {
-        // precisa retroceder → seek (sem custo evitável)
-        if (!video.paused) video.pause();
-        if (!video.seeking) { try { video.currentTime = target; } catch (e) {} }
-      } else if (!video.paused) {
-        video.pause();
-        try { video.currentTime = target; } catch (e) {}
-      }
+      draw(Math.min(1, p / 0.5) * (N - 1));
     });
   }
 
